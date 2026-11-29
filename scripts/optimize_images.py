@@ -184,7 +184,7 @@ def sizes_for(total_items: int) -> str:
     """Match the compact gallery's responsive column count."""
     mobile = "44vw" if total_items >= 10 else "90vw"
     tablet = "29vw" if total_items >= 10 else "43vw"
-    desktop = "215px" if total_items >= 17 else "265px" if total_items >= 10 else "360px"
+    desktop = "(max-width: 1279px) 43vw, (max-width: 1599px) 29vw, 442px"
     return f"(max-width: 767px) {mobile}, (max-width: 1024px) {tablet}, {desktop}"
 
 

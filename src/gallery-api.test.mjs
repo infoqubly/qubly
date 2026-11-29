@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { setImmediate as nextTurn } from 'node:timers/promises';
 import { handleGalleryApi } from './gallery-api.js';
+import publishedCatalog from '../gallery/catalog.json' with { type: 'json' };
 
 const origin = 'https://infoqubly.github.io';
 const base = 'https://qubly.studio/api/gallery';
@@ -23,7 +24,7 @@ test('catalog is limited to the Tools origin', async () => {
   const allowed = await handleGalleryApi(new Request(`${base}/catalog`, { headers: { Origin: origin } }), env);
   assert.equal(allowed.status, 200);
   assert.equal(allowed.headers.get('Access-Control-Allow-Origin'), origin);
-  assert.equal((await allowed.json()).sections.esterni.length, 2);
+  assert.deepEqual(await allowed.json(), publishedCatalog);
   const denied = await handleGalleryApi(new Request(`${base}/catalog`, { headers: { Origin: 'https://example.com' } }), env);
   assert.equal(denied.status, 403);
 });

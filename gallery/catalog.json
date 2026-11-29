@@ -9,7 +9,7 @@
           "en": "Garden residences",
           "sl": "Glamping med zelenjem"
         },
-        "preview": "assets/optimized/PS/managed/esterni-02-1920.webp?v=c81aafafc4"
+        "preview": "assets/originals/web/full/cubo-en.png?v=d4ae59b20d"
       },
       {
         "id": "reviewed-38",
@@ -18,7 +18,7 @@
           "en": "Pool 01",
           "sl": "Bazen 01"
         },
-        "preview": "assets/optimized/PS/managed/reviewed-38-1920.webp?v=0c8e2d4a4e"
+        "preview": "assets/originals/web/full/pool-2-en.png?v=e1be35b13a"
       },
       {
         "id": "reviewed-46",
@@ -27,7 +27,7 @@
           "en": "Pool 02",
           "sl": "Bazen 02"
         },
-        "preview": "assets/optimized/PS/managed/reviewed-46-1536.webp?v=4b6ce0bcf3"
+        "preview": "assets/originals/web/full/pool.png?v=0d8e424b18"
       },
       {
         "id": "reviewed-03",
@@ -45,7 +45,7 @@
           "en": "Façade detail",
           "sl": "Detajl fasade"
         },
-        "preview": "assets/optimized/PS/managed/reviewed-28-1536.webp?v=7ca9c326b0"
+        "preview": "assets/originals/web/full/dettaglio-esterno-en.png?v=6e41b1e016"
       },
       {
         "id": "reviewed-50",
@@ -54,7 +54,7 @@
           "en": "Villa Toscana",
           "sl": "Villa Toscana"
         },
-        "preview": "assets/optimized/PS/managed/reviewed-50-1536.webp?v=31f34aa786"
+        "preview": "assets/originals/web/full/villa-en.png?v=16bf1818a6"
       },
       {
         "id": "reviewed-32",
@@ -63,7 +63,7 @@
           "en": "Villa Toscana",
           "sl": "Villa Toscana"
         },
-        "preview": "assets/optimized/PS/managed/reviewed-32-1536.webp?v=384629adca"
+        "preview": "assets/originals/web/full/villa-2-en.png?v=5136a433fc"
       },
       {
         "id": "reviewed-41",
@@ -155,7 +155,7 @@
           "en": "Sunlit living room",
           "sl": "Svetla dnevna soba"
         },
-        "preview": "assets/optimized/PS/managed/reviewed-08-1536.webp?v=73180ac67f"
+        "preview": "assets/originals/web/full/living.png?v=31b96d6b82"
       },
       {
         "id": "reviewed-11",
@@ -173,7 +173,7 @@
           "en": "Designer armchair",
           "sl": "Dizajnerski naslanjač"
         },
-        "preview": "assets/optimized/PS/reviewed/29-1312.webp?v=527011092c"
+        "preview": "assets/originals/web/full/sedia-en.png?v=df1bf9b3b4"
       },
       {
         "id": "reviewed-15",
@@ -182,7 +182,7 @@
           "en": "Art gallery",
           "sl": "Umetniška galerija"
         },
-        "preview": "assets/optimized/PS/reviewed/15-1536.webp?v=a66a20c091"
+        "preview": "assets/originals/web/full/museo-en.png?v=2ca42b702f"
       },
       {
         "id": "reviewed-06",
@@ -200,7 +200,7 @@
           "en": "Contemporary living room",
           "sl": "Sodobna dnevna soba"
         },
-        "preview": "assets/optimized/PS/managed/interni-01-1536.webp?v=ee838dc698"
+        "preview": "assets/originals/web/full/salotto-largo-2-en.png?v=5419d94259"
       },
       {
         "id": "reviewed-43",
@@ -209,7 +209,7 @@
           "en": "Salotto 01",
           "sl": "Salotto 01"
         },
-        "preview": "assets/optimized/PS/managed/reviewed-43-1536.webp?v=c7697c68b6"
+        "preview": "assets/originals/web/full/salotto-3-en.png?v=42cc56666c"
       },
       {
         "id": "interni-02",
@@ -218,7 +218,7 @@
           "en": "Suite with a view",
           "sl": "Apartma z razgledom"
         },
-        "preview": "assets/optimized/PS/interni/02-1536.webp?v=bf3553d801"
+        "preview": "assets/originals/web/full/tenda-en.png?v=12a3e252e6"
       },
       {
         "id": "interni-04",
@@ -227,7 +227,7 @@
           "en": "Panoramic cabin",
           "sl": "Panoramska kabina"
         },
-        "preview": "assets/optimized/PS/managed/interni-04-1536.webp?v=3501daf56d"
+        "preview": "assets/originals/web/full/yacht-en.png?v=7d6d11ba2a"
       },
       {
         "id": "interni-03",
@@ -236,7 +236,7 @@
           "en": "Yacht salon",
           "sl": "Salon jahte"
         },
-        "preview": "assets/optimized/PS/managed/interni-03-1536.webp?v=cfc3bd84e7"
+        "preview": "assets/originals/web/full/yacht-2-en.png?v=ed68c12fc7"
       },
       {
         "id": "reviewed-09",
@@ -245,7 +245,7 @@
           "en": "Villa 07",
           "sl": "Villa 07"
         },
-        "preview": "assets/optimized/PS/managed/reviewed-09-1448.webp?v=0fdd6cca4f"
+        "preview": "assets/originals/web/full/salotto-4-en.png?v=2f74258968"
       },
       {
         "id": "reviewed-14",
@@ -337,7 +337,16 @@
           "en": "Garage",
           "sl": "Garage"
         },
-        "preview": "assets/optimized/PS/managed/reviewed-01-1536.webp?v=716571add4"
+        "preview": "assets/originals/web/full/garage-sl.png?v=1a095d0610"
+      },
+      {
+        "id": "garage-2",
+        "titles": {
+          "it": "Garage, vista 2",
+          "en": "Garage, view 2",
+          "sl": "Garaža, pogled 2"
+        },
+        "preview": "assets/originals/web/full/garage-2-en.png?v=df48d6c317"
       },
       {
         "id": "paesaggi-01",
@@ -346,7 +355,7 @@
           "en": "Yacht by the Faraglioni",
           "sl": "Jahta ob Faraglionih"
         },
-        "preview": "assets/optimized/PS/paesaggi/01-1536.webp?v=d9306e28b2"
+        "preview": "assets/originals/web/full/yacht-3-en.png?v=4186802670"
       },
       {
         "id": "paesaggi-02",
@@ -355,7 +364,7 @@
           "en": "Night garden",
           "sl": "Nočni vrt"
         },
-        "preview": "assets/optimized/PS/paesaggi/02-1536.webp?v=fcb30dd22e"
+        "preview": "assets/originals/web/full/giardino-en.png?v=885d7b1881"
       },
       {
         "id": "reviewed-00",

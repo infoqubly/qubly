@@ -41,7 +41,7 @@ def item_data(gallery_id: str, block: str) -> dict:
     for language in ("it", "en", "sl"):
         match = re.search(rf'data-caption-{language}="([^"]*)"', block)
         titles[language] = html.unescape(match.group(1)) if match else ""
-    image = re.search(r'<img\b[^>]*\bsrc="([^"]+)"', block)
+    image = re.search(r'<img\b[^>]*?\s(?:data-)?src="([^"]+)"', block)
     return {"id": gallery_id, "titles": titles, "preview": html.unescape(image.group(1)) if image else ""}
 
 

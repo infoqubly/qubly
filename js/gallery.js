@@ -6,6 +6,10 @@ const captionLang = ['it', 'sl'].includes(lang) ? lang : 'en';
 document.querySelectorAll('.masonry-caption__title').forEach(title => {
     const key = `caption${captionLang[0].toUpperCase()}${captionLang.slice(1)}`;
     title.textContent = title.dataset[key] || title.dataset.captionEn || title.textContent;
+    const item = title.closest('.masonry-item');
+    const image = item?.querySelector('picture[data-original-media] img');
+    if (image) image.alt = title.textContent;
+    if (lang === 'sl' && item?.dataset.hrefSl) item.href = item.dataset.hrefSl;
 });
 const labels = {
     it: {closeTitle:'Chiudi',zoomTitle:'Ingrandisci',arrowPrevTitle:'Immagine precedente',arrowNextTitle:'Immagine successiva',errorMsg:'Impossibile caricare l’immagine. Chiudi e riprova.'},

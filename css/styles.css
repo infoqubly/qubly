@@ -2468,6 +2468,19 @@ textarea,
   transition: transform 0.5s ease;
 }
 
+.masonry-item > picture {
+  display: block;
+  height: 100%;
+}
+
+.masonry-item > picture[data-original-media]:has(img[data-src]:not([src])) {
+  display: none;
+}
+
+.masonry-item:has(> picture[data-original-media]) img {
+  object-fit: contain;
+}
+
 .masonry-item::after {
   content: "";
   position: absolute;
@@ -2538,13 +2551,19 @@ textarea,
 .layout-3 .masonry-item:nth-child(8) { grid-column: span 2; grid-row: span 2; }
 
 @media (min-width: 1025px) {
-  /* A compact contact sheet stays useful as the galleries grow. */
+  .gallery-section {
+    container-type: inline-size;
+    padding-inline: 8vw;
+  }
+
   .gallery-section .masonry-gallery {
-    max-width: 1120px;
+    --gallery-columns: 2;
+    --gallery-gap: clamp(12px, 1.15vw, 18px);
+    max-width: 1360px;
     margin-inline: auto;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-auto-rows: clamp(150px, 14vw, 195px);
-    gap: clamp(12px, 1.15vw, 18px);
+    grid-template-columns: repeat(var(--gallery-columns), minmax(0, 1fr));
+    grid-auto-rows: calc((min(100cqw, 1360px) - (var(--gallery-columns) - 1) * var(--gallery-gap)) * 2 / (3 * var(--gallery-columns)));
+    gap: var(--gallery-gap);
     padding-bottom: clamp(32px, 3vw, 48px);
   }
 
@@ -2552,24 +2571,11 @@ textarea,
     grid-column: auto;
     grid-row: auto;
   }
+}
 
-  .gallery-section .layout-1,
-  .gallery-section .masonry-gallery:has(> .masonry-item:nth-child(10)) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .gallery-section .masonry-gallery:has(> .masonry-item:nth-child(17)) {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    grid-auto-rows: clamp(130px, 11vw, 170px);
-  }
-
-  .gallery-section .layout-3:has(> .masonry-item:nth-child(2):last-child) {
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-    grid-auto-rows: clamp(220px, 23vw, 300px);
-  }
-
-  .gallery-section .layout-3:has(> .masonry-item:nth-child(2):last-child) .masonry-item:nth-child(2) img {
-    object-position: 70% center;
+@media (min-width: 1280px) {
+  .gallery-section .masonry-gallery {
+    --gallery-columns: 3;
   }
 }
 
@@ -3469,7 +3475,7 @@ html {
   }
 
   .home-page .case-media--original {
-    aspect-ratio: 622 / 415;
+    aspect-ratio: 839 / 559;
   }
 
   .home-page .case-snapshots .case-body p {
