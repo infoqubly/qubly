@@ -108,7 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
         trigger.addEventListener("click", async event => {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
-            const email = "info.qubly@gmail.com";
+            const email = "info@qubly.studio";
             try {
                 await navigator.clipboard.writeText(email);
                 const status = document.getElementById("site-status");
