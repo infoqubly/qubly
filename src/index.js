@@ -50,42 +50,48 @@ function getCanonicalUrl(request) {
     return changed ? url.toString() : null;
 }
 
-function addDocumentHeaders(response) {
-    const headers = new Headers(response.headers);
-    headers.set("Cache-Control", "public, max-age=0, must-revalidate");
-    headers.set("X-Content-Type-Options", "nosniff");
-    headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
-
-    return new Response(response.body, {
-        status: response.status,
-        statusText: response.statusText,
-        headers
-    });
+function routeRequest(request, env, pathname) {
+    if (pathname === "/gestione-gallerie" || pathname === "/gestione-gallerie.html") {
+        return new Response(null, {
+            status: 302,
+            headers: {
+                Location: "https://infoqubly.github.io/qubly-tools/gestione-gallerie.html",
+                "Cache-Control": "no-store",
+                "X-Robots-Tag": "noindex"
+            }
+        });
+    }
+    if (pathname.startsWith("/api/gallery/")) {
+        return handleGalleryApi(request, env);
+    }
+    const canonicalUrl = getCanonicalUrl(request);
+    return canonicalUrl ? Response.redirect(canonicalUrl, 301) : env.ASSETS.fetch(request);
 }
 
 export default {
     async fetch(request, env) {
-        const pathname = new URL(request.url).pathname;
-        if (pathname === "/gestione-gallerie" || pathname === "/gestione-gallerie.html") {
-            return new Response(null, {
-                status: 302,
-                headers: {
-                    Location: "https://infoqubly.github.io/qubly-tools/gestione-gallerie.html",
-                    "Cache-Control": "no-store",
-                    "X-Robots-Tag": "noindex"
-                }
-            });
-        }
-        if (pathname.startsWith("/api/gallery/")) {
-            return handleGalleryApi(request, env);
-        }
-        const canonicalUrl = getCanonicalUrl(request);
+        const { protocol, pathname } = new URL(request.url);
+        const response = await routeRequest(request, env, pathname);
+        if (protocol !== "https:") return response;
 
-        if (canonicalUrl) {
-            return Response.redirect(canonicalUrl, 301);
+        const result = new Response(response.body, response);
+        result.headers.set("Strict-Transport-Security", "max-age=604800");
+        if (DOCUMENT_PATHS.has(pathname)) {
+            result.headers.set("Cache-Control", "public, max-age=0, must-revalidate");
+            result.headers.set("X-Content-Type-Options", "nosniff");
+            result.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+            result.headers.set("Content-Security-Policy", [
+                "default-src 'self'",
+                "script-src 'self'",
+                "style-src 'self' 'unsafe-inline'",
+                "img-src 'self' data:",
+                "object-src 'none'",
+                "base-uri 'none'",
+                "frame-src 'none'",
+                "frame-ancestors 'none'",
+                "form-action 'self'"
+            ].join("; "));
         }
-
-        const response = await env.ASSETS.fetch(request);
-        return DOCUMENT_PATHS.has(pathname) ? addDocumentHeaders(response) : response;
+        return result;
     }
 };
