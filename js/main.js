@@ -582,6 +582,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     applyTranslations();
     loadOriginalMedia();
+    document.querySelectorAll("a.contact-form-button").forEach(link => {
+        const url = new URL(link.href);
+        url.searchParams.set("hl", language);
+        link.href = url.toString();
+    });
     // Keep an explicitly selected language when following local links.
     if (requestedLanguage && language === languageCode) {
         document.querySelectorAll("a[href]").forEach(link => {

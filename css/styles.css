@@ -3594,6 +3594,10 @@ html {
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
+.contact-form-note > span {
+  display: block;
+  flex-basis: 100%;
+}
 .contact-form-note a {
   color: inherit;
   text-decoration: underline;
