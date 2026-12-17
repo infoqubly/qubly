@@ -582,9 +582,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     applyTranslations();
     loadOriginalMedia();
+    const formLanguageOptions = { en: "English", it: "Italiano", sl: "Slovenščina" };
     document.querySelectorAll("a.contact-form-button").forEach(link => {
         const url = new URL(link.href);
         url.searchParams.set("hl", language);
+        // Prefill the language question while leaving the other languages selectable.
+        url.searchParams.set("entry.1571784538", formLanguageOptions[language]);
         link.href = url.toString();
     });
     // Keep an explicitly selected language when following local links.
