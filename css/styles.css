@@ -3328,6 +3328,10 @@ html {
   object-fit: contain;
 }
 
+.home-page .case-media--cover img {
+  object-fit: cover;
+}
+
 .home-page .case-snapshots .case-body p {
   text-align: center;
   text-align-last: center;
